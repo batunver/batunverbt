@@ -344,6 +344,27 @@ const dersIcerikleri = {
                 url: "6.sinif/6sinif_bilisim_etigi_siber_guvenlik_etkinlik.html"
             }
         ]
+    },
+     "6-hafta-12": {
+        sinif: 6,
+        hafta: 12,
+        baslik: "Bilişim Etiği ve Siber Zorbalık",
+        kazanim: "BTY.6.4.1. Bilişim etiği kapsamında güvenlik önlemlerini yönetebilme, BTY.6.4.2.Telif hakkı kavramını sorgulayabilme BTY.6.4.3. Siber ortamda güvenlik önlemlerini yönetebilme, BTY.6.4.4.Kullanım haklarına göre lisans türlerini karşılaştırabilme ",
+        aciklama: "Bilişim etiği ilkelerini, telif ve lisans türlerini, siber zorbalıkla mücadele yollarını, bilgi güvenliğini ve zararlı yazılımlardan korunmayı bilir.",
+        kapakResmi: "images/6-sinif-12-kapak.png",
+        sunuEmbed: "https://drive.google.com/file/d/1tIumDTI1eDNghTXRQnu_qglT6lCy__6W/preview",
+        sunuUrl: "https://drive.google.com/file/d/1tIumDTI1eDNghTXRQnu_qglT6lCy__6W/preview",
+        dersNotuEmbed: "https://drive.google.com/file/d/1I48pT25QZNSgcon6rMAeqbGpqy2ZHIcl/preview",
+        dersNotuUrl: "https://drive.google.com/file/d/1I48pT25QZNSgcon6rMAeqbGpqy2ZHIcl/preview",
+        dersNotuPdf: "https://drive.google.com/file/d/1I48pT25QZNSgcon6rMAeqbGpqy2ZHIcl/preview",
+        dersNotu: "",
+        etkinlikler: [
+            {
+                baslik: "Yapay Zeka Eğitiyoruz-Teachable Machine",
+                tur: "Video",
+                url: "https://drive.google.com/file/d/1R4WkWL5AvUV8Fnjr_jU0Fx_Df-efVs3v/preview"
+            }
+        ]
     }
 };
 
