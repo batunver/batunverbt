@@ -348,9 +348,9 @@ const dersIcerikleri = {
      "6-hafta-12": {
         sinif: 6,
         hafta: 12,
-        baslik: "Bilişim Etiği ve Siber Zorbalık",
-        kazanim: "BTY.6.4.1. Bilişim etiği kapsamında güvenlik önlemlerini yönetebilme, BTY.6.4.2.Telif hakkı kavramını sorgulayabilme BTY.6.4.3. Siber ortamda güvenlik önlemlerini yönetebilme, BTY.6.4.4.Kullanım haklarına göre lisans türlerini karşılaştırabilme ",
-        aciklama: "Bilişim etiği ilkelerini, telif ve lisans türlerini, siber zorbalıkla mücadele yollarını, bilgi güvenliğini ve zararlı yazılımlardan korunmayı bilir.",
+        baslik: "Yapay Zekada Verinin Rolü",
+        kazanim: "BTY.6.5.1. Yapay zekâgirdileri hakkında bilgi toplayabilme ",
+        aciklama: "Yapay zekâ girdileriyle ilgili gerekli bilgilere ulaşmak için kullanacağı araçları belirler.Belirlediği araçları kullanarak yapay zekâ girdileri hakkındaki bilgileri bulur. Yapay zekâ girdileri hakkındaki ulaşılan bilgileridoğrular.Yapay zekâ girdileri hakkındaki ulaşılan bilgileri kaydeder",
         kapakResmi: "images/6-sinif-12-kapak.png",
         sunuEmbed: "https://drive.google.com/file/d/1tIumDTI1eDNghTXRQnu_qglT6lCy__6W/preview",
         sunuUrl: "https://drive.google.com/file/d/1tIumDTI1eDNghTXRQnu_qglT6lCy__6W/preview",
