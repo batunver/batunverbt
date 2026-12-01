@@ -362,7 +362,7 @@ const dersIcerikleri = {
             {
                 baslik: "Yapay Zeka Eğitiyoruz-Teachable Machine",
                 tur: "Video",
-                url: "https://drive.google.com/file/d/1R4WkWL5AvUV8Fnjr_jU0Fx_Df-efVs3v/preview"
+                url: "https://drive.google.com/file/d/13aEwsxViw_T3BTcaBQEId6dMfvAtLVfI/preview"
             }
         ]
     }
