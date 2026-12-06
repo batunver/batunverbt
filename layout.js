@@ -12,7 +12,7 @@ const yayinlananDersler = [
     "6-hafta-9",
     "6-hafta-10",
     "6-hafta-11",
-    "6-hafta-12"
+    //"6-hafta-12"
     
 ];
 
