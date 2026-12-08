@@ -357,7 +357,7 @@ const dersIcerikleri = {
         dersNotuEmbed: "https://drive.google.com/file/d/1I48pT25QZNSgcon6rMAeqbGpqy2ZHIcl/preview",
         dersNotuUrl: "https://drive.google.com/file/d/1I48pT25QZNSgcon6rMAeqbGpqy2ZHIcl/preview",
         dersNotuPdf: "https://drive.google.com/file/d/1I48pT25QZNSgcon6rMAeqbGpqy2ZHIcl/preview",
-        dersNotu: "https://docs.google.com/document/d/1WTOIqOaoKeg5a-gEdy9QvGYPonMmI1ILuP8K2s5nL48/preview",
+        dersNotu: "https://drive.google.com/file/d/1WTOIqOaoKeg5a-gEdy9QvGYPonMmI1ILuP8K2s5nL48/edit?usp=sharing/preview",
         etkinlikler: [
             {
                 baslik: "Yapay Zeka Eğitiyoruz-Teachable Machine",
