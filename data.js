@@ -356,7 +356,7 @@ const dersIcerikleri = {
         sunuUrl: "https://docs.google.com/presentation/d/1af4Glu6tZNvhM9LM482HKJGmry85eSycxdVhe1pq_xQ/preview",
         dersNotuEmbed: "https://drive.google.com/file/d/1I48pT25QZNSgcon6rMAeqbGpqy2ZHIcl/preview",
         dersNotuUrl: "https://drive.google.com/file/d/1I48pT25QZNSgcon6rMAeqbGpqy2ZHIcl/preview",
-        dersNotuPdf: "https://drive.google.com/file/d/1I48pT25QZNSgcon6rMAeqbGpqy2ZHIcl/preview",
+        dersNotuPdf: "https://drive.google.com/file/d/1WTOIqOaoKeg5a-gEdy9QvGYPonMmI1ILuP8K2s5nL48/edit?usp=sharing/preview"",
         dersNotu: "https://drive.google.com/file/d/1WTOIqOaoKeg5a-gEdy9QvGYPonMmI1ILuP8K2s5nL48/preview",
         etkinlikler: [
             {
