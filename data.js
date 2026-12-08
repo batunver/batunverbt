@@ -361,8 +361,8 @@ const dersIcerikleri = {
         etkinlikler: [
             {
                 baslik: "Yapay Zeka Eğitiyoruz-Teachable Machine",
-                tur: "Video",
-                url: "https://drive.google.com/file/d/13aEwsxViw_T3BTcaBQEId6dMfvAtLVfI/preview"
+                tur: "İnteraktif Atölye",
+                url: "6.sinif/TMYZet.html"
             }
         ]
     }
