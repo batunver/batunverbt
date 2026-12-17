@@ -137,28 +137,18 @@ const dersIcerikleri = {
         sinif: 5,
         hafta: 13,
         baslik: "Bilgisayar Ağları ve Ağ Bileşenleri",
-        kazanim: "BTY.5.2.5 Sunum programlarından yararlanabilme",
-        aciklama: "Sunum programlarının temel özellikleri tanınarak ihtiyaca en uygun program belirlenir ve bu programın arayüz özellikleri etkin biçimde kullanılır.",
+        kazanim: "BTY.5.3.2. Bilgisayar ağları ve bağlanma yöntemlerini sınıflandırabilme, BTY.5.3.1. Bilgisayar ağları ve bileşenlerini sorgulayabilme",
+        aciklama: "Öğrencilerimiz, günlük hayattan örnekler ve uygulamalı etkinliklerle bilgisayar ağlarının çalışma mantığını keşfederek ağ teknolojilerini daha yakından tanıyacaklar.",
         kapakResmi: "images/5-13-kapak.jpg",
         sunuEmbed: "https://docs.google.com/presentation/d/1VO8kLchxSTxqXdWxCJHM6iBeGji3tXZaJiBm2KjLQag/preview",
         sunuUrl: "https://docs.google.com/presentation/d/1VO8kLchxSTxqXdWxCJHM6iBeGji3tXZaJiBm2KjLQag/preview",
         dersNotu: "https://drive.google.com/file/d/1c7HdDGi4LHJNfqLS6UjXqEipCoi7EKYt/preview",
         etkinlikler: [
             {
-                baslik: "Başlangıç Menüsü ve Biçimlendirme Araçlarını Öğreniyorum",
+                baslik: "Bilgisayar Ağlarını Keşfediyoruz",
                 tur: "İnteraktif Atölye",
-                url: "/folder/5/etkinlik/canva-etkinlik-1-2.html"
+                url: "/folder/5/etkinlik/bilgisayaraglari.html"
             },
-            {
-                baslik: "Kelime İşlemci Programlarının Şifrelerini Çözüyorum",
-                tur: "Mini Test",
-                url: "/folder/5/etkinlik/canva-etkinlik-3.html"
-            },
-            {
-                baslik: "Sıra Sizde: Bilişim Sınıfı Uygulamaları",
-                tur: "Uygulama Görevi",
-                url: "/folder/5/etkinlik/canva-sira-sizde.html"
-            }
         ]
     },
 
