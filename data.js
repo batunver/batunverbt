@@ -148,7 +148,7 @@ const dersIcerikleri = {
                 baslik: "Bilgisayar Ağlarını Keşfediyoruz",
                 tur: "İnteraktif Atölye",
                 url: "/folder/5/etkinlik/bilgisayaraglari.html"
-            },
+            }
         ]
     },
 
