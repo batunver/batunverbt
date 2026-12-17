@@ -104,7 +104,6 @@ const dersIcerikleri = {
             }
         ]
     },
-
     "5-hafta-12": {
         sinif: 5,
         hafta: 12,
@@ -115,6 +114,35 @@ const dersIcerikleri = {
         sunuEmbed: "https://drive.google.com/file/d/1cKunhCVPAFLaEfBffTNK4Sp3jHJ85GTK/preview",
         sunuUrl: "https://drive.google.com/file/d/1cKunhCVPAFLaEfBffTNK4Sp3jHJ85GTK/view?usp=sharing",
         dersNotu: "",
+        etkinlikler: [
+            {
+                baslik: "Başlangıç Menüsü ve Biçimlendirme Araçlarını Öğreniyorum",
+                tur: "İnteraktif Atölye",
+                url: "/folder/5/etkinlik/canva-etkinlik-1-2.html"
+            },
+            {
+                baslik: "Kelime İşlemci Programlarının Şifrelerini Çözüyorum",
+                tur: "Mini Test",
+                url: "/folder/5/etkinlik/canva-etkinlik-3.html"
+            },
+            {
+                baslik: "Sıra Sizde: Bilişim Sınıfı Uygulamaları",
+                tur: "Uygulama Görevi",
+                url: "/folder/5/etkinlik/canva-sira-sizde.html"
+            }
+        ]
+    },
+
+    "5-hafta-13": {
+        sinif: 5,
+        hafta: 13,
+        baslik: "Bilgisayar Ağları ve Ağ Bileşenleri",
+        kazanim: "BTY.5.2.5 Sunum programlarından yararlanabilme",
+        aciklama: "Sunum programlarının temel özellikleri tanınarak ihtiyaca en uygun program belirlenir ve bu programın arayüz özellikleri etkin biçimde kullanılır.",
+        kapakResmi: "images/5-13-kapak.jpg",
+        sunuEmbed: "https://docs.google.com/presentation/d/1VO8kLchxSTxqXdWxCJHM6iBeGji3tXZaJiBm2KjLQag/preview",
+        sunuUrl: "https://docs.google.com/presentation/d/1VO8kLchxSTxqXdWxCJHM6iBeGji3tXZaJiBm2KjLQag/preview",
+        dersNotu: "https://drive.google.com/file/d/1c7HdDGi4LHJNfqLS6UjXqEipCoi7EKYt/preview",
         etkinlikler: [
             {
                 baslik: "Başlangıç Menüsü ve Biçimlendirme Araçlarını Öğreniyorum",
