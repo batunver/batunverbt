@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ağ Kahramanları: 5. Sınıf BTY Etkinlik Atölyesi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    @keyframes floatPacket {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .packet-float {
+      animation: floatPacket 1.4s ease-in-out infinite;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-white/20 backdrop-blur flex items-center justify-center text-2xl shrink-0">
+          🌐
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight leading-tight">
+            Ağ Kahramanları Etkinlik Atölyesi
+          </h1>
+          <p class="text-xs sm:text-sm text-blue-100">
+            5. Sınıf BTY • Bilgisayar Ağları ve Bağlanma Yöntemleri
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-1.5 flex items-center gap-2 text-sm font-semibold">
+          <span>⭐ Puan:</span>
+          <span id="total-score" class="text-amber-300 font-extrabold text-base">0</span>
+        </div>
+        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-1.5 flex items-center gap-2 text-sm font-semibold">
+          <span>🏅 Rozet:</span>
+          <span id="badge-count" class="text-emerald-300 font-extrabold text-base">0 / 4</span>
+        </div>
+        <button id="btn-reset-all" type="button"
+          class="bg-white/20 hover:bg-white/30 active:scale-95 transition text-white text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-xl cursor-pointer">
+          🔄 Sıfırla
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 py-2.5 flex items-center gap-2 overflow-x-auto">
+      <button type="button" data-tab="matching"
+        class="tab-btn tab-active shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-1.5">
+        <span>🧩</span> 1. Bileşen Eşleştirme
+      </button>
+      <button type="button" data-tab="types"
+        class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer flex items-center gap-1.5">
+        <span>🗺️</span> 2. LAN / MAN / WAN
+      </button>
+      <button type="button" data-tab="simulator"
+        class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer flex items-center gap-1.5">
+        <span>📡</span> 3. Bağlantı &amp; Paket Atölyesi
+      </button>
+      <button type="button" data-tab="quiz"
+        class="tab-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer flex items-center gap-1.5">
+        <span>🏆</span> 4. Bilgi Yarışması
+      </button>
+    </div>
+  </nav>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-sm font-medium flex items-center gap-2">
+    <span id="toast-icon">✨</span>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6">
+
+    <!-- Badges Strip -->
+    <section class="mb-6 bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <h2 class="text-sm font-bold text-slate-700 uppercase tracking-wider">Atölye Rozetlerin</h2>
+        <span id="progress-label" class="text-xs font-semibold text-indigo-600">İlerleme: %0</span>
+      </div>
+      <div class="w-full bg-slate-100 rounded-full h-2.5 mb-3 overflow-hidden">
+        <div id="progress-bar" class="bg-gradient-to-r from-blue-500 to-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+      <div id="badges-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+    </section>
+
+    <!-- TAB 1: Bileşen Eşleştirme -->
+    <section id="panel-matching" class="tab-panel space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">🧩 Ağın Kahramanlarını Eşleştir!</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Soldan bir <strong>ağ bileşeni</strong> seç, ardından sağdan ona ait doğru <strong>görevi</strong> tıkla.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="match-counter" class="text-xs font-bold bg-blue-50 text-blue-700 px-3 py-1.5 rounded-xl border border-blue-200">
+              Eşleşen: 0 / 8
+            </span>
+            <button id="btn-reset-matching" type="button"
+              class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl cursor-pointer transition">
+              Karıştır
+            </button>
+          </div>
+        </div>
+
+        <div id="match-feedback" class="hidden mb-4 p-3.5 rounded-xl text-sm font-semibold"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Ağ Bileşenleri</h3>
+            <div id="match-terms" class="space-y-2.5"></div>
+          </div>
+          <div>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Görevleri</h3>
+            <div id="match-defs" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LAN / MAN / WAN -->
+    <section id="panel-types" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">🗺️ Kapsamına Göre Ağ Türünü Bul</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Verilen günlük hayat senaryosunu oku ve bunun <strong>LAN</strong>, <strong>MAN</strong> mı yoksa <strong>WAN</strong> mı olduğunu seç.
+            </p>
+          </div>
+          <span id="types-counter" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-xl border border-indigo-200 shrink-0">
+            Tamamlanan: 0 / 6
+          </span>
+        </div>
+
+        <!-- Mini Reference Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+            <div class="font-extrabold text-emerald-800 text-sm">🏠 LAN (Yerel Alan Ağı)</div>
+            <p class="text-xs text-emerald-700 mt-1">Ev, okul veya tek bir bina içindeki küçük alanları kapsar.</p>
+          </div>
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+            <div class="font-extrabold text-amber-800 text-sm">🏙️ MAN (Metropol Alan Ağı)</div>
+            <p class="text-xs text-amber-700 mt-1">Bir şehir veya büyük kampüs içindeki ağları birbirine bağlar.</p>
+          </div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3">
+            <div class="font-extrabold text-sky-800 text-sm">🌍 WAN (Geniş Alan Ağı)</div>
+            <p class="text-xs text-sky-700 mt-1">Ülkeleri ve kıtaları kapsar. En büyük örneği İnternet'tir.</p>
+          </div>
+        </div>
+
+        <div id="types-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Bağlantı & Paket Atölyesi -->
+    <section id="panel-simulator" class="tab-panel hidden space-y-6">
+      <!-- Part A: Packet Journey Simulator -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="mb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">📦 Veriler Ağda Nasıl Yolculuk Eder? (Canlı Simülatör)</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            Göndermek istediğin dosyayı veya mesajı seç, verinin <strong>paketlere</strong> bölünüp ağ cihazlarından geçerek hedefe ulaşmasını izle!
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-5">
+          <select id="sim-payload" class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="Ödevim.pdf">📄 Ödevim.pdf (3 Paket)</option>
+            <option value="Kedi_Foto.png">🖼️ Kedi_Foto.png (4 Paket)</option>
+            <option value="Merhaba!">💬 "Merhaba!" Mesajı (2 Paket)</option>
+          </select>
+          <button id="btn-send-packets" type="button"
+            class="bg-blue-600 hover:bg-blue-700 active:scale-95 transition text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow cursor-pointer shrink-0">
+            🚀 Paketleri Gönder
+          </button>
+        </div>
+
+        <!-- Network Path Visualization -->
+        <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-6 overflow-hidden">
+          <div class="grid grid-cols-5 gap-2 items-center text-center relative">
+            <div id="node-0" class="node-box p-2.5 rounded-xl bg-slate-800 border border-slate-700 transition-all">
+              <div class="text-2xl">💻</div>
+              <div class="text-[11px] sm:text-xs font-bold mt-1">İstemci</div>
+            </div>
+            <div id="node-1" class="node-box p-2.5 rounded-xl bg-slate-800 border border-slate-700 transition-all">
+              <div class="text-2xl">🔀</div>
+              <div class="text-[11px] sm:text-xs font-bold mt-1">Switch</div>
+            </div>
+            <div id="node-2" class="node-box p-2.5 rounded-xl bg-slate-800 border border-slate-700 transition-all">
+              <div class="text-2xl">🧭</div>
+              <div class="text-[11px] sm:text-xs font-bold mt-1">Router</div>
+            </div>
+            <div id="node-3" class="node-box p-2.5 rounded-xl bg-slate-800 border border-slate-700 transition-all">
+              <div class="text-2xl">📡</div>
+              <div class="text-[11px] sm:text-xs font-bold mt-1">Modem</div>
+            </div>
+            <div id="node-4" class="node-box p-2.5 rounded-xl bg-slate-800 border border-slate-700 transition-all">
+              <div class="text-2xl">🖥️</div>
+              <div class="text-[11px] sm:text-xs font-bold mt-1">Sunucu</div>
+            </div>
+          </div>
+
+          <div id="packet-stage" class="mt-5 min-h-[76px] bg-slate-800/80 rounded-xl p-3 border border-slate-700 flex flex-col items-center justify-center text-center">
+            <span class="text-xs sm:text-sm text-slate-300">Simülasyonu başlatmak için yukarıdaki <strong>"Paketleri Gönder"</strong> butonuna tıkla.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Part B: Wired vs Wireless Decision Lab -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">🔌 Kablolu mu, Kablosuz mu? Doğru Bağlantıyı Seç!</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              <strong>Hız, güvenlik ve hareket özgürlüğü</strong> ölçütlerine göre her durum için en uygun yöntemi belirle.
+            </p>
+          </div>
+          <span id="conn-counter" class="text-xs font-bold bg-violet-50 text-violet-700 px-3 py-1.5 rounded-xl border border-violet-200 shrink-0">
+            Çözülen: 0 / 5
+          </span>
+        </div>
+        <div id="conn-scenarios" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Bilgi Yarışması -->
+    <section id="panel-quiz" class="tab-panel hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">🏆 Ağ Kahramanı Bilgi Yarışması</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Öğrendiklerini test et! Her doğru cevap <strong>+20 puan</strong> kazandırır.
+            </p>
+          </div>
+          <button id="btn-reset-quiz" type="button"
+            class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-xl cursor-pointer transition self-start sm:self-auto">
+            Yarışmayı Yenile
+          </button>
+        </div>
+
+        <div id="quiz-container" class="space-y-4"></div>
+        <div id="quiz-summary" class="hidden mt-5 p-5 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 text-center"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    5. Sınıf Bilişim Teknolojileri ve Yazılım • Bilgisayar Ağları ve Bağlanma Yöntemleri Etkinlik Atölyesi
+  </footer>
+
+  <script>
+    // --- DATA ---
+    const MATCHING_ITEMS = [
+      { id: 'sunucu', name: '🖥️ Sunucu (Server)', def: 'Ağdaki diğer cihazlara veri, dosya ve hizmet sağlayan ana bilgisayardır.' },
+      { id: 'istemci', name: '💻 İstemci (Client)', def: 'Kullanıcının kullandığı ve sunucudan veri talep eden bilgisayarlardır.' },
+      { id: 'modem', name: '📡 Modem', def: 'Ev veya okuldaki cihazların internete bağlanmasını sağlayan temel cihazdır.' },
+      { id: 'ethernet', name: '🔌 Ethernet Kartı', def: 'Bilgisayarın kablolu yerel ağa bağlanmasını sağlayan donanım birimidir.' },
+      { id: 'switch', name: '🔀 Anahtar (Switch)', def: 'Aynı yerel ağdaki cihazların birbiriyle veri alışverişi yapmasını sağlar.' },
+      { id: 'router', name: '🧭 Yönlendirici (Router)', def: 'Ağ üzerindeki veri paketlerini doğru hedeflere ve ağlara yönlendirir.' },
+      { id: 'ap', name: '📶 Erişim Noktası', def: 'Kablosuz ağın (Wi-Fi) kapsama alanını genişleten ağ cihazıdır.' },
+      { id: 'veri', name: '📦 Veri (Data)', def: 'Ağ üzerinden iletilen bilgi, dosya, görüntü ve mesajların genel adıdır.' }
+    ];
+
+    const NETWORK_TYPES_SCENARIOS = [
+      {
+        id: 't1',
+        text: 'Okulumuzdaki Bilişim Teknolojileri sınıfında bulunan 20 bilgisayarın tek bir yazıcıyı ortak kullanmak için birbirine bağlanması.',
+        answer: 'LAN',
+        explain: 'Tek bir sınıf veya bina içindeki yerel bağlantılar LAN (Yerel Alan Ağı) örneğidir.'
+      },
+      {
+        id: 't2',
+        text: 'Ankara’daki farklı ilçelerde bulunan tüm halk kütüphanelerinin tek bir şehir ağı üzerinden birbirine bağlanması.',
+        answer: 'MAN',
+        explain: 'Bir şehri veya büyük metropolü kapsayan ağlar MAN (Metropol Alan Ağı) olarak adlandırılır.'
+      },
+      {
+        id: 't3',
+        text: 'Türkiye’deki bir öğrencinin, İngiltere’deki bir müzenin web sitesini ziyaret ederek sanal tur yapması.',
+        answer: 'WAN',
+        explain: 'Ülkeler ve kıtalar arası iletişim sağlayan İnternet, en büyük WAN (Geniş Alan Ağı) örneğidir.'
+      },
+      {
+        id: 't4',
+        text: 'Evimizdeki akıllı televizyon, tablet ve dizüstü bilgisayarın aynı ev modemine bağlanması.',
+        answer: 'LAN',
+        explain: 'Ev içi cihazların oluşturduğu ağ küçük kapsamlı olduğu için LAN’dır.'
+      },
+      {
+        id: 't5',
+        text: 'Büyük bir üniversite kampüsündeki farklı fakülte binalarının yüksek hızlı hatlarla birbirine bağlanması.',
+        answer: 'MAN',
+        explain: 'Geniş kampüsler veya şehir içi kurumsal ağlar MAN kapsamına girer.'
+      },
+      {
+        id: 't6',
+        text: 'Dünyanın dört bir yanındaki e-posta sunucularının mesajları saniyeler içinde ulaştırması.',
+        answer: 'WAN',
+        explain: 'Kıtalararası bağlantılar Geniş Alan Ağı (WAN) üzerinden gerçekleşir.'
+      }
+    ];
+
+    const CONNECTION_SCENARIOS = [
+      {
+        id: 'c1',
+        title: 'Masaüstü Bilgisayarda Kesintisiz ve En Hızlı Bağlantı',
+        desc: 'Okul laboratuvarındaki sabit masaüstü bilgisayarların hiç kopmadan en yüksek hızda internete bağlanması gerekiyor.',
+        options: ['Ethernet / Fiber (Kablolu)', 'Bluetooth (Kablosuz)', 'Mobil Veri (4G/5G)'],
+        answer: 0,
+        explain: 'Kablolu bağlantılar (Ethernet ve Fiber) fiziksel kablo kullandığı için daha hızlı, güvenli ve kararlıdır.'
+      },
+      {
+        id: 'c2',
+        title: 'Kablosuz Kulaklığı Telefona Bağlama',
+        desc: 'Efe, telefonundaki müziği kablosuz kulaklığından dinlemek istiyor (mesafe yaklaşık 2 metre).',
+        options: ['Fiber Kablo', 'Bluetooth', 'Ethernet Kartı'],
+        answer: 1,
+        explain: 'Bluetooth, yaklaşık 10–15 metre gibi yakın mesafedeki cihazlar arasında kablosuz veri aktarımı sağlar.'
+      },
+      {
+        id: 'c3',
+        title: 'Şehirler Arası Otobüste İnternet Erişimi',
+        desc: 'Zeynep ailesiyle şehir dışına yolculuk yaparken telefonundan ders notlarına bakmak istiyor.',
+        options: ['Mobil Veri (3G/4G/5G)', 'Ev Wi-Fi Ağı', 'Ethernet Kablosu'],
+        answer: 0,
+        explain: 'Mobil veri teknolojileri (3G, 4G, 5G) operatör ağı üzerinden her yerde hareket halindeyken internet sağlar.'
+      },
+      {
+        id: 'c4',
+        title: 'Evde Tabletle Odalar Arasında Gezinme',
+        desc: 'Mert, evdeki tabletiyle salondan odasına geçerken kablo takmadan internete bağlı kalmak istiyor.',
+        options: ['Wi-Fi (Kablosuz)', 'Ethernet Kablosu', 'Yalnızca Bluetooth'],
+        answer: 0,
+        explain: 'Wi-Fi, modem veya erişim noktası aracılığıyla ev içinde kablosuz hareket özgürlüğü sunar.'
+      },
+      {
+        id: 'c5',
+        title: 'Kafe veya Parkta Şifresiz Ortak Ağ Gördüğümüzde',
+        desc: 'Parkta otururken telefonda "Ücretsiz Şifresiz Wi-Fi" ağı çıktı. Hemen bağlanıp şifrelerimizi girmeli miyiz?',
+        options: ['Hayır! Yetişkinden destek almalıyız', 'Evet, hemen tüm hesaplara girmeliyiz', 'Kablo ile bağlanmalıyız'],
+        answer: 0,
+        explain: 'Ortak ve şifresiz ağlar güvenli olmayabilir. Kişisel bilgileri korumak için bilinmeyen ağlara bağlanmadan önce bir yetişkinden destek alınmalıdır.'
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: 'Aşağıdakilerden hangisi günlük hayattaki "ağ" kavramına örnek gösterilebilir?',
+        opts: ['Tek başına duran bir taş', 'Örümcek ağı ve arkadaş çevresi', 'Kapalı bir kutu', 'Tek bir kalem'],
+        ans: 1,
+        exp: 'Örümcek ağı, balıkçı ağı ve arkadaş çevresi birbirine bağlı noktalar ve paylaşılan yollar içerdiği için ağ örneğidir.'
+      },
+      {
+        q: 'Bir bilgisayar ağının kurulabilmesi için aşağıdakilerden hangisi doğrudur?',
+        opts: [
+          'Sadece yazılım yeterlidir, donanıma gerek yoktur.',
+          'Hem donanım (modem, kablo, ağ kartı) hem de yazılım (işletim sistemi, ağ ayarları) gerekir.',
+          'Modem bozuk olsa da internete girilebilir.',
+          'Yalnızca tek bir bilgisayar olması yeterlidir.'
+        ],
+        ans: 1,
+        exp: 'Donanım eksik veya arızalıysa bağlantı kurulamaz; ağ için hem donanım hem yazılım bileşenleri gereklidir.'
+      },
+      {
+        q: 'Veriler bir bilgisayardan başka bir bilgisayara gönderilirken nasıl taşınır?',
+        opts: [
+          'Tek parça halinde kablonun dışından gider.',
+          '"Paket" adı verilen küçük ve numaralı parçalara bölünerek gider.',
+          'Sadece ses dalgasına dönüşür.',
+          'Yazıcıdan çıktı alınarak taşınır.'
+        ],
+        ans: 1,
+        exp: 'Büyük dosyalar numaralı küçük paketlere bölünür, ağda yol alır ve alıcı cihazda tekrar eksiksiz birleştirilir.'
+      },
+      {
+        q: 'Dünya genelindeki cihazları birbirine bağlayan İnternet hangi ağ türüne örnektir?',
+        opts: ['LAN (Yerel Alan Ağı)', 'MAN (Metropol Alan Ağı)', 'WAN (Geniş Alan Ağı)', 'Bluetooth'],
+        ans: 2,
+        exp: 'WAN (Geniş Alan Ağı), ülkeleri ve kıtaları kapsayan en geniş ağ türüdür; en büyük örneği İnternet’tir.'
+      },
+      {
+        q: 'Verilerin ışık hızına yakın hızlarda iletilmesini sağlayan kablolu teknoloji hangisidir?',
+        opts: ['Fiber internet', 'Bluetooth', '3G Mobil Veri', 'Erişim Noktası'],
+        ans: 0,
+        exp: 'Fiber internet teknolojisi verileri ışık hızına yakın hızlarda ileterek büyük dosyaların çok kısa sürede indirilmesini sağlar.'
+      },
+      {
+        q: 'Kablosuz ağın kapsama alanını genişletmek için kullanılan cihaz hangisidir?',
+        opts: ['Ethernet Kartı', 'Erişim Noktası (Access Point)', 'Yazıcı', 'Fare'],
+        ans: 1,
+        exp: 'Erişim Noktası (Access Point), Wi-Fi sinyalinin ulaşmadığı alanlara kablosuz kapsama alanını genişletir.'
+      }
+    ];
+
+    // --- STATE ---
+    let state = {
+      activeTab: 'matching',
+      score: 0,
+      selectedTerm: null,
+      matchedIds: [],
+      shuffledDefs: [],
+      typesDone: {},       // { t1: { chosen, correct } }
+      connDone: {},        // { c1: { chosen, correct } }
+      quizAnswers: {},     // { 0: chosenIndex }
+      simCount: 0,
+      simRunning: false
+    };
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showToast(msg, icon = '✨') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function celebrate() {
+      if (typeof confetti === 'function') {
+        try {
+          confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
+        } catch (e) {}
+      }
+    }
+
+    function getEarnedBadges() {
+      const b1 = state.matchedIds.length === MATCHING_ITEMS.length;
+      const b2 = Object.values(state.typesDone).filter(x => x.correct).length === NETWORK_TYPES_SCENARIOS.length;
+      const b3 = state.simCount >= 1 && Object.values(state.connDone).filter(x => x.correct).length === CONNECTION_SCENARIOS.length;
+      const b4 = Object.keys(state.quizAnswers).length === QUIZ_QUESTIONS.length &&
+        QUIZ_QUESTIONS.every((q, idx) => state.quizAnswers[idx] === q.ans);
+      return [
+        { id: 'b1', title: 'Donanım Ustası', desc: 'Tüm bileşenleri eşleştir', icon: '🧩', earned: b1 },
+        { id: 'b2', title: 'Ağ Kâşifi', desc: 'LAN/MAN/WAN’ı tamamla', icon: '🗺️', earned: b2 },
+        { id: 'b3', title: 'Paket Kaptanı', desc: 'Simülatör + 5 senaryo', icon: '📦', earned: b3 },
+        { id: 'b4', title: 'Bilgi Şampiyonu', desc: 'Yarışmada 6/6 yap', icon: '🏆', earned: b4 }
+      ];
+    }
+
+    function updateHeaderAndBadges() {
+      document.getElementById('total-score').textContent = state.score;
+      const badges = getEarnedBadges();
+      const earnedCount = badges.filter(b => b.earned).length;
+      document.getElementById('badge-count').textContent = `${earnedCount} / ${badges.length}`;
+
+      const totalTasks = MATCHING_ITEMS.length + NETWORK_TYPES_SCENARIOS.length + CONNECTION_SCENARIOS.length + QUIZ_QUESTIONS.length;
+      const completedTasks =
+        state.matchedIds.length +
+        Object.keys(state.typesDone).length +
+        Object.keys(state.connDone).length +
+        Object.keys(state.quizAnswers).length;
+      const pct = Math.round((completedTasks / totalTasks) * 100);
+      document.getElementById('progress-label').textContent = `İlerleme: %${pct}`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+
+      const grid = document.getElementById('badges-grid');
+      grid.innerHTML = badges.map(b => `
+        <div class="rounded-xl p-2.5 border flex items-center gap-2.5 transition ${
+          b.earned
+            ? 'bg-amber-50 border-amber-300 text-amber-900 shadow-sm'
+            : 'bg-slate-50 border-slate-200 text-slate-400 opacity-75'
+        }">
+          <span class="text-xl">${b.earned ? b.icon : '🔒'}</span>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold truncate">${b.title}</div>
+            <div class="text-[11px] truncate">${b.desc}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // --- TAB 1: MATCHING ---
+    function renderMatching() {
+      document.getElementById('match-counter').textContent = `Eşleşen: ${state.matchedIds.length} / ${MATCHING_ITEMS.length}`;
+      const termsEl = document.getElementById('match-terms');
+      const defsEl = document.getElementById('match-defs');
+
+      termsEl.innerHTML = MATCHING_ITEMS.map(item => {
+        const isMatched = state.matchedIds.includes(item.id);
+        const isSelected = state.selectedTerm === item.id;
+        let cls = 'w-full text-left p-3 rounded-xl border text-sm font-bold transition cursor-pointer ';
+        if (isMatched) cls += 'bg-emerald-50 border-emerald-300 text-emerald-800 cursor-default';
+        else if (isSelected) cls += 'bg-blue-600 border-blue-700 text-white shadow-md scale-[1.01]';
+        else cls += 'bg-slate-50 border-slate-200 text-slate-800 hover:bg-blue-50 hover:border-blue-300';
+
+        return `<button type="button" data-term="${item.id}" ${isMatched ? 'disabled' : ''} class="${cls}">
+          <div class="flex items-center justify-between">
+            <span>${item.name}</span>
+            ${isMatched ? '<span class="text-emerald-600">✓</span>' : ''}
+          </div>
+        </button>`;
+      }).join('');
+
+      defsEl.innerHTML = state.shuffledDefs.map(item => {
+        const isMatched = state.matchedIds.includes(item.id);
+        let cls = 'w-full text-left p-3 rounded-xl border text-xs sm:text-sm font-medium transition cursor-pointer ';
+        if (isMatched) cls += 'bg-emerald-50 border-emerald-300 text-emerald-800 cursor-default';
+        else cls += 'bg-white border-slate-200 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300';
+
+        return `<button type="button" data-def="${item.id}" ${isMatched ? 'disabled' : ''} class="${cls}">
+          ${item.def}
+        </button>`;
+      }).join('');
+
+      termsEl.querySelectorAll('[data-term]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedTerm = btn.getAttribute('data-term');
+          renderMatching();
+        });
+      });
+
+      defsEl.querySelectorAll('[data-def]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const defId = btn.getAttribute('data-def');
+          const fb = document.getElementById('match-feedback');
+          if (!state.selectedTerm) {
+            fb.className = 'mb-4 p-3.5 rounded-xl text-sm font-semibold bg-amber-50 text-amber-800 border border-amber-200';
+            fb.textContent = 'Önce soldaki listeden bir ağ bileşeni seçmelisin!';
+            fb.classList.remove('hidden');
+            return;
+          }
+          if (state.selectedTerm === defId) {
+            state.matchedIds.push(defId);
+            state.selectedTerm = null;
+            state.score += 10;
+            fb.className = 'mb-4 p-3.5 rounded-xl text-sm font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200';
+            fb.textContent = 'Harika! Doğru eşleştirme (+10 puan).';
+            fb.classList.remove('hidden');
+            if (state.matchedIds.length === MATCHING_ITEMS.length) {
+              celebrate();
+              showToast('Tebrikler! Donanım Ustası rozetini kazandın!', '🧩');
+            }
+          } else {
+            state.selectedTerm = null;
+            fb.className = 'mb-4 p-3.5 rounded-xl text-sm font-semibold bg-rose-50 text-rose-800 border border-rose-200';
+            fb.textContent = 'Bu görev seçtiğin bileşene ait değil, tekrar dene!';
+            fb.classList.remove('hidden');
+          }
+          renderMatching();
+          updateHeaderAndBadges();
+        });
+      });
+    }
+
+    // --- TAB 2: LAN / MAN / WAN ---
+    function renderTypes() {
+      const doneCount = Object.keys(state.typesDone).length;
+      document.getElementById('types-counter').textContent = `Tamamlanan: ${doneCount} / ${NETWORK_TYPES_SCENARIOS.length}`;
+      const list = document.getElementById('types-list');
+
+      list.innerHTML = NETWORK_TYPES_SCENARIOS.map((sc, idx) => {
+        const res = state.typesDone[sc.id];
+        return `
+          <div class="p-4 rounded-xl border ${res ? (res.correct ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200') : 'bg-slate-50 border-slate-200'}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-sm font-semibold text-slate-800">
+                <span class="text-indigo-600 font-extrabold">${idx + 1}.</span> ${sc.text}
+              </p>
+              <div class="flex items-center gap-2 shrink-0">
+                ${['LAN', 'MAN', 'WAN'].map(type => {
+                  let btnCls = 'px-3.5 py-1.5 rounded-lg text-xs font-extrabold border transition cursor-pointer ';
+                  if (res) {
+                    if (type === sc.answer) btnCls += 'bg-emerald-600 text-white border-emerald-700';
+                    else if (type === res.chosen && !res.correct) btnCls += 'bg-rose-600 text-white border-rose-700';
+                    else btnCls += 'bg-white text-slate-400 border-slate-200';
+                  } else {
+                    btnCls += 'bg-white text-slate-700 border-slate-300 hover:bg-indigo-600 hover:text-white hover:border-indigo-700';
+                  }
+                  return `<button type="button" data-type-id="${sc.id}" data-type-val="${type}" ${res ? 'disabled' : ''} class="${btnCls}">${type}</button>`;
+                }).join('')}
+              </div>
+            </div>
+            ${res ? `<p class="mt-2.5 text-xs font-medium ${res.correct ? 'text-emerald-700' : 'text-rose-700'}">
+              ${res.correct ? '✅ Doğru! (+15 puan)' : `❌ Doğru cevap: ${sc.answer}.`} ${sc.explain}
+            </p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      list.querySelectorAll('[data-type-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-type-id');
+          const val = btn.getAttribute('data-type-val');
+          const sc = NETWORK_TYPES_SCENARIOS.find(x => x.id === id);
+          if (!sc || state.typesDone[id]) return;
+          const isCorrect = val === sc.answer;
+          state.typesDone[id] = { chosen: val, correct: isCorrect };
+          if (isCorrect) state.score += 15;
+          if (Object.values(state.typesDone).filter(x => x.correct).length === NETWORK_TYPES_SCENARIOS.length) {
+            celebrate();
+            showToast('Harika! Ağ Kâşifi rozetini kazandın!', '🗺️');
+          }
+          renderTypes();
+          updateHeaderAndBadges();
+        });
+      });
+    }
+
+    // --- TAB 3: PACKET SIMULATOR & CONNECTION SCENARIOS ---
+    function runPacketSimulation() {
+      if (state.simRunning) return;
+      state.simRunning = true;
+      const payload = document.getElementById('sim-payload').value;
+      const packetCount = payload.includes('4') ? 4 : payload.includes('2') ? 2 : 3;
+      const stage = document.getElementById('packet-stage');
+      const btn = document.getElementById('btn-send-packets');
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+
+      const steps = [
+        { node: 0, msg: `1. Aşama: "${payload}" verisi İstemci bilgisayarda ${packetCount} numaralı pakete bölünüyor...` },
+        { node: 1, msg: `2. Aşama: Paketler Switch (Anahtar) üzerinden yerel ağa aktarılıyor...` },
+        { node: 2, msg: `3. Aşama: Router (Yönlendirici) paketler için en hızlı yolu seçiyor...` },
+        { node: 3, msg: `4. Aşama: Modem, paketleri internet hattına çıkarıyor...` },
+        { node: 4, msg: `5. Aşama: Sunucu tüm paketleri sırayla alıp "${payload}" dosyasını eksiksiz birleştirdi! ✅` }
+      ];
+
+      let stepIdx = 0;
+      function highlightNode(idx) {
+        for (let i = 0; i < 5; i++) {
+          const el = document.getElementById(`node-${i}`);
+          if (i === idx) {
+            el.classList.remove('bg-slate-800', 'border-slate-700');
+            el.classList.add('bg-blue-600', 'border-blue-400', 'scale-105', 'shadow-lg');
+          } else {
+            el.classList.add('bg-slate-800', 'border-slate-700');
+            el.classList.remove('bg-blue-600', 'border-blue-400', 'scale-105', 'shadow-lg');
+          }
+        }
+      }
+
+      function nextStep() {
+        if (stepIdx >= steps.length) {
+          state.simRunning = false;
+          btn.disabled = false;
+          btn.classList.remove('opacity-60');
+          if (state.simCount === 0) state.score += 15;
+          state.simCount += 1;
+          updateHeaderAndBadges();
+          showToast('Veri paketleri hedefe başarıyla ulaştı!', '📦');
+          return;
+        }
+        const cur = steps[stepIdx];
+        highlightNode(cur.node);
+        const packetBadges = Array.from({ length: packetCount }, (_, i) =>
+          `<span class="packet-float inline-block bg-amber-400 text-slate-900 text-[11px] font-extrabold px-2 py-0.5 rounded-md mx-1">Paket ${i + 1}/${packetCount}</span>`
+        ).join('');
+        stage.innerHTML = `
+          <div class="mb-2">${packetBadges}</div>
+          <div class="text-xs sm:text-sm font-semibold text-blue-200">${cur.msg}</div>
+        `;
+        stepIdx++;
+        setTimeout(nextStep, 1100);
+      }
+      nextStep();
+    }
+
+    function renderConnectionScenarios() {
+      const doneCount = Object.keys(state.connDone).length;
+      document.getElementById('conn-counter').textContent = `Çözülen: ${doneCount} / ${CONNECTION_SCENARIOS.length}`;
+      const container = document.getElementById('conn-scenarios');
+
+      container.innerHTML = CONNECTION_SCENARIOS.map((sc, idx) => {
+        const res = state.connDone[sc.id];
+        return `
+          <div class="p-4 rounded-xl border ${res ? (res.correct ? 'bg-emerald-50/50 border-emerald-200' : 'bg-rose-50/50 border-rose-200') : 'bg-slate-50 border-slate-200'}">
+            <div class="font-bold text-sm text-slate-900">${idx + 1}. ${sc.title}</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-3">${sc.desc}</p>
+            <div class="flex flex-wrap gap-2">
+              ${sc.options.map((opt, optIdx) => {
+                let cls = 'px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ';
+                if (res) {
+                  if (optIdx === sc.answer) cls += 'bg-emerald-600 text-white border-emerald-700';
+                  else if (optIdx === res.chosen && !res.correct) cls += 'bg-rose-600 text-white border-rose-700';
+                  else cls += 'bg-white text-slate-400 border-slate-200';
+                } else {
+                  cls += 'bg-white text-slate-700 border-slate-300 hover:bg-violet-600 hover:text-white hover:border-violet-700';
+                }
+                return `<button type="button" data-conn-id="${sc.id}" data-conn-opt="${optIdx}" ${res ? 'disabled' : ''} class="${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${res ? `<p class="mt-2.5 text-xs font-medium ${res.correct ? 'text-emerald-700' : 'text-rose-700'}">
+              ${res.correct ? '✅ Doğru! (+15 puan)' : `❌ Doğru seçim: ${sc.options[sc.answer]}.`} ${sc.explain}
+            </p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-conn-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-conn-id');
+          const optIdx = Number(btn.getAttribute('data-conn-opt'));
+          const sc = CONNECTION_SCENARIOS.find(x => x.id === id);
+          if (!sc || state.connDone[id]) return;
+          const isCorrect = optIdx === sc.answer;
+          state.connDone[id] = { chosen: optIdx, correct: isCorrect };
+          if (isCorrect) state.score += 15;
+          if (state.simCount >= 1 && Object.values(state.connDone).filter(x => x.correct).length === CONNECTION_SCENARIOS.length) {
+            celebrate();
+            showToast('Süper! Paket Kaptanı rozetini kazandın!', '📦');
+          }
+          renderConnectionScenarios();
+          updateHeaderAndBadges();
+        });
+      });
+    }
+
+    // --- TAB 4: QUIZ ---
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const summary = document.getElementById('quiz-summary');
+
+      container.innerHTML = QUIZ_QUESTIONS.map((item, qIdx) => {
+        const chosen = state.quizAnswers[qIdx];
+        const answered = chosen !== undefined;
+        return `
+          <div class="p-4 rounded-xl border border-slate-200 bg-slate-50">
+            <div class="font-bold text-sm sm:text-base text-slate-900 mb-3">
+              <span class="text-blue-600">Soru ${qIdx + 1}:</span> ${item.q}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              ${item.opts.map((opt, oIdx) => {
+                let cls = 'text-left px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer ';
+                if (answered) {
+                  if (oIdx === item.ans) cls += 'bg-emerald-600 text-white border-emerald-700';
+                  else if (oIdx === chosen && chosen !== item.ans) cls += 'bg-rose-600 text-white border-rose-700';
+                  else cls += 'bg-white text-slate-400 border-slate-200';
+                } else {
+                  cls += 'bg-white text-slate-700 border-slate-200 hover:bg-blue-50 hover:border-blue-300';
+                }
+                return `<button type="button" data-quiz-q="${qIdx}" data-quiz-o="${oIdx}" ${answered ? 'disabled' : ''} class="${cls}">${opt}</button>`;
+              }).join('')}
+            </div>
+            ${answered ? `<p class="mt-2.5 text-xs font-medium ${chosen === item.ans ? 'text-emerald-700' : 'text-rose-700'}">
+              ${chosen === item.ans ? '✅ Harika! (+20 puan)' : '❌ Yanlış cevap.'} ${item.exp}
+            </p>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-quiz-q]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qIdx = Number(btn.getAttribute('data-quiz-q'));
+          const oIdx = Number(btn.getAttribute('data-quiz-o'));
+          if (state.quizAnswers[qIdx] !== undefined) return;
+          state.quizAnswers[qIdx] = oIdx;
+          if (oIdx === QUIZ_QUESTIONS[qIdx].ans) state.score += 20;
+          if (Object.keys(state.quizAnswers).length === QUIZ_QUESTIONS.length) {
+            const correctTotal = QUIZ_QUESTIONS.filter((q, i) => state.quizAnswers[i] === q.ans).length;
+            if (correctTotal === QUIZ_QUESTIONS.length) celebrate();
+          }
+          renderQuiz();
+          updateHeaderAndBadges();
+        });
+      });
+
+      if (Object.keys(state.quizAnswers).length === QUIZ_QUESTIONS.length) {
+        const correctTotal = QUIZ_QUESTIONS.filter((q, i) => state.quizAnswers[i] === q.ans).length;
+        summary.innerHTML = `
+          <div class="text-2xl mb-1">${correctTotal === QUIZ_QUESTIONS.length ? '🏆' : '🌟'}</div>
+          <div class="text-base sm:text-lg font-extrabold text-emerald-900">
+            Yarışma Tamamlandı! ${QUIZ_QUESTIONS.length} sorudan ${correctTotal} doğru yaptın.
+          </div>
+          <p class="text-xs sm:text-sm text-emerald-800 mt-1">
+            Toplam Atölye Puanın: <strong>${state.score}</strong>
+          </p>
+        `;
+        summary.classList.remove('hidden');
+      } else {
+        summary.classList.add('hidden');
+      }
+    }
+
+    // --- TABS & INIT ---
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.getAttribute('data-tab') === tabName) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+        }
+      });
+    }
+
+    function resetAll() {
+      state = {
+        activeTab: state.activeTab,
+        score: 0,
+        selectedTerm: null,
+        matchedIds: [],
+        shuffledDefs: shuffleArray(MATCHING_ITEMS),
+        typesDone: {},
+        connDone: {},
+        quizAnswers: {},
+        simCount: 0,
+        simRunning: false
+      };
+      document.getElementById('match-feedback').classList.add('hidden');
+      renderMatching();
+      renderTypes();
+      renderConnectionScenarios();
+      renderQuiz();
+      updateHeaderAndBadges();
+      showToast('Atölye sıfırlandı, yeniden başlayabilirsin!', '🔄');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      state.shuffledDefs = shuffleArray(MATCHING_ITEMS);
+      renderMatching();
+      renderTypes();
+      renderConnectionScenarios();
+      renderQuiz();
+      updateHeaderAndBadges();
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      document.getElementById('btn-reset-matching').addEventListener('click', () => {
+        state.selectedTerm = null;
+        state.matchedIds = [];
+        state.shuffledDefs = shuffleArray(MATCHING_ITEMS);
+        document.getElementById('match-feedback').classList.add('hidden');
+        renderMatching();
+        updateHeaderAndBadges();
+      });
+
+      document.getElementById('btn-send-packets').addEventListener('click', runPacketSimulation);
+
+      document.getElementById('btn-reset-quiz').addEventListener('click', () => {
+        state.quizAnswers = {};
+        renderQuiz();
+        updateHeaderAndBadges();
+      });
+
+      document.getElementById('btn-reset-all').addEventListener('click', resetAll);
+    });
+  </script>
+</body>
+</html>
