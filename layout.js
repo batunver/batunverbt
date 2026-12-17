@@ -6,6 +6,7 @@ const yayinlananDersler = [
     "5-hafta-10",
    "5-hafta-11",
    "5-hafta-12",
+    "5-hafta-13",
     "6-hafta-6",
     "6-hafta-7",
     "6-hafta-8",
