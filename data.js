@@ -139,7 +139,7 @@ const dersIcerikleri = {
         baslik: "Bilgisayar Ağları ve Ağ Bileşenleri",
         kazanim: "BTY.5.3.2. Bilgisayar ağları ve bağlanma yöntemlerini sınıflandırabilme, BTY.5.3.1. Bilgisayar ağları ve bileşenlerini sorgulayabilme",
         aciklama: "Öğrencilerimiz, günlük hayattan örnekler ve uygulamalı etkinliklerle bilgisayar ağlarının çalışma mantığını keşfederek ağ teknolojilerini daha yakından tanıyacaklar.",
-        kapakResmi: "images/5-13-kapak.jpg",
+        kapakResmi: "images/5-13-kapak.png",
         sunuEmbed: "https://docs.google.com/presentation/d/1VO8kLchxSTxqXdWxCJHM6iBeGji3tXZaJiBm2KjLQag/preview",
         sunuUrl: "https://docs.google.com/presentation/d/1VO8kLchxSTxqXdWxCJHM6iBeGji3tXZaJiBm2KjLQag/preview",
         dersNotu: "https://drive.google.com/file/d/1c7HdDGi4LHJNfqLS6UjXqEipCoi7EKYt/preview",
